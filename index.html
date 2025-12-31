@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vape N Juice | Home</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="agegate" class="agegate">
+    <div class="agecard">
+      <h2>Age Verification</h2>
+      <p>This website contains information about vaping products intended for adults only. You must be <strong>21+</strong> to enter.</p>
+      <div class="cta" style="justify-content:center">
+        <button class="btn primary" onclick="enterSite()">I am 21 or older</button>
+        <button class="btn" onclick="leaveSite()">Leave</button>
+      </div>
+    </div>
+  </div>
+  <header>
+    <div class="container nav">
+      <div class="brand"><span>Vape N Juice</span></div>
+      <nav style="display:flex;gap:20px">
+        <a href="index.html">Home</a>
+        <a href="flavours.html">Flavours</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="badge">• Authentic Gear Only</span>
+        <h1>The Ultimate Vape Experience</h1>
+        <p>Your local hub for the newest hardware and most refreshing juices. We prioritize quality and safety for the adult community.</p>
+        <div class="cta">
+          <a class="btn primary" href="flavours.html">Explore Flavours</a>
+          <a class="btn" href="index.html">Products</a>
+        </div>
+      </div>
+      <div class="card" style="text-align: center;">
+        <img src="3rd.jfif" alt="Featured Device" style="margin: 0 auto 15px; border-radius: 10px; max-height: 250px;">
+        <h3>Quality Hardware</h3>
+        <p>Vaporesso Gen 200 — Power meets portability.</p>
+      </div>
+    </section>
+    <section id="products" class="section">
+      <h2 style="margin-bottom: 30px; font-size: 32px;">Hardware Categories</h2>
+      <div class="grid">
+        <div class="card product">
+          <div class="thumb"><img src="1st.jpg" alt="Starter Kits"></div>
+          <strong>Starter Kits</strong>
+          <small>Smok Nord Series & more.</small>
+        </div>
+        <div class="card product">
+          <div class="thumb"><img src="4th.jfif" alt="Pod Systems"></div>
+          <strong>Pod Systems</strong>
+          <small>Oxva Oneo - Sleek & reliable.</small>
+        </div>
+        <div class="card product">
+          <div class="thumb"><img src="5th.jfif" alt="Coils"></div>
+          <strong>Replacement Coils</strong>
+          <small>Keep your flavour fresh.</small>
+        </div>
+      </div>
+    </section>
+    <section id="about" class="section">
+      <div class="card" style="border-left: 4px solid var(--accent); background: #161d2e;">
+        <h2>About Our Shop</h2>
+        <p>Vape N Juice is dedicated to providing high-quality alternatives for adult smokers. We stock only authentic products from verified manufacturers. Visit us to see our full range of hardware and over 50+ unique e-liquid blends.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container" style="text-align: center;">
+      <p>© <span id="year"></span> Vape N Juice. 21+ Adult Only. No Online Sales.</p>
+    </div>
+  </footer>
+  <script>
+    const gate = document.getElementById('agegate');
+    function enterSite(){ localStorage.setItem('ageVerified','yes'); gate.classList.add('hidden'); }
+    function leaveSite(){ window.location.href = 'https://www.google.com'; }
+    if(localStorage.getItem('ageVerified')==='yes'){ gate.classList.add('hidden'); }
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
